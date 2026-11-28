@@ -110,6 +110,18 @@ function claude-resume {
   fi
 }
 
+function claude-resume-remote {
+  local name="$1"
+  local dir=~/.claude/projects/${PWD//[^a-zA-Z0-9]/-}
+  local file=$(grep -lF -m1 "\"customTitle\":\"$name\"" $dir/*.jsonl(N.om) 2>/dev/null | head -1)
+
+  if [[ -n $file ]]; then
+    claude --dangerously-skip-permissions --chrome --remote-control --resume "${file:t:r}"
+  else
+    claude --dangerously-skip-permissions --chrome --remote-control --name "$name" "$2"
+  fi
+}
+
 # Quick alias to test if GPG agent works
 alias gpg-add="echo | gpg --clearsign"
 
